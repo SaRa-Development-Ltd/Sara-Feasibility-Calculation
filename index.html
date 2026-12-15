@@ -4,8 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ভবন ফিজিবিলিটি স্টাডি — সারা ডেভেলপমেন্ট</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-bengali@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-bengali@5.3.1/500.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-bengali@5.3.1/600.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-bengali@5.3.1/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/anek-bangla@5.3.1/500.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/anek-bangla@5.3.1/600.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/anek-bangla@5.3.1/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/tiro-bangla@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-bengali@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-bengali@5.3.1/600.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-bengali@5.3.1/700.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#081120);--ink:light-dark(#0b0b10,#eaf1f8);--mute:light-dark(#5a5f66,#9fb0c4);--line:light-dark(#dde4ec,#1f2f45);--mist:light-dark(#eaf1fa,#0d1a2c);--g:#2360a5;--gd:light-dark(#1a4a80,#7fb2ee);--card:light-dark(#fff,#0c1726);--bad:light-dark(#c62828,#ff7b72);--warn:light-dark(#9a6200,#ffc55c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -18,7 +27,7 @@ h1,h2,h3{line-height:1.15;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 input,select,button{font:inherit;font-size:16px}
 .scroll{overflow-x:auto}
-@media print{body>*:not(section.rep),section.rep .rbar,section.rep .seg,section.rep .hint,#repOpts{display:none!important}section.rep{background:#fff;padding:0;margin:0}section.rep>.wrap{padding:0;max-width:none}.pv{overflow:visible;padding:0}.pv .page{margin:0!important;box-shadow:none!important;break-after:page}@page{size:A4;margin:0}}
+#printImgs{display:none}@media print{body.printimg>*:not(#printImgs){display:none!important}body.printimg #printImgs{display:block!important}#printImgs .pp{width:210mm;height:297mm;overflow:hidden;break-after:page;page-break-after:always}#printImgs img{display:block}body:not(.printimg)>*:not(section.rep),section.rep .rbar,section.rep .seg,section.rep .hint,#repOpts{display:none!important}section.rep{background:#fff;padding:0;margin:0}section.rep>.wrap{padding:0;max-width:none}.pv{overflow:visible;padding:0}.pv .page{margin:0!important;box-shadow:none!important;break-after:page}@page{size:A4;margin:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}}
 </style>
@@ -35,7 +44,8 @@ header.top{background:var(--g);color:#fff}
 header.top .wrap{padding-block:24px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
 header.top h1{font-size:clamp(28px,4vw,44px);font-weight:700}
 header.top p{margin:6px 0 0;max-width:64ch;opacity:.95}
-.hi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:min(100%,420px)}
+.hi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:min(100%,520px)}
+@media(max-width:600px){.hi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hi div{background:#fff;color:#0b0b10;border-radius:12px;padding:10px 14px}
 .hi small{display:block;color:#555;font-size:13px}.hi b{font-size:clamp(18px,2.2vw,23px);font-family:"Anek Bangla","Noto Sans Bengali",sans-serif;color:#2360a5}
 </style>
@@ -45,7 +55,7 @@ header.top p{margin:6px 0 0;max-width:64ch;opacity:.95}
     <h1>ভবন ফিজিবিলিটি স্টাডি</h1>
     <p>জেলা শহর, পৌরসভা ও উপজেলা এলাকার জন্য। হিসাবের ভিত্তি ইমারত নির্মাণ বিধিমালা ১৯৯৬ (এস.আর.ও. ১১২-আইন/৯৬): রাস্তা ও সেটব্যাক বিধি ৮, ১০, ১৮–২৫; উচ্চতা বিধি ১২; পার্কিং বিধি ১৩; বেসমেন্ট বিধি ১৪; অনুমোদন ফি তফসিল-২।</p>
   </div>
-  <div class="hi"><div><small>অনুমোদনযোগ্য তলা</small><b id="hi1">–</b></div><div><small>মোট নির্মাণ আয়তন</small><b id="hi2">–</b></div><div><small id="hi3l">প্রতি তলা</small><b id="hi3">–</b></div></div>
+  <div class="hi"><div><small>অনুমোদনযোগ্য তলা</small><b id="hi1">–</b></div><div><small>ভবনের উচ্চতা (রোড থেকে ছাদ)</small><b id="hi4">–</b></div><div><small>মোট নির্মাণ আয়তন</small><b id="hi2">–</b></div><div><small id="hi3l">প্রতি তলা</small><b id="hi3">–</b></div></div>
 </div></header>
 
 <style>
@@ -81,6 +91,13 @@ table.st input{max-width:110px}
 .assign{background:var(--mist);border-radius:12px;padding:12px 14px;margin-top:12px}
 .assign b{font-size:15px}
 details{border-top:1px solid var(--line);padding-top:10px}
+.hs{display:grid;gap:8px}
+.hs .st{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hs .st small{display:block;color:var(--mute);font-size:13px}.hs .st b{display:block;font-size:17px;line-height:1.35}.hs .st p{margin:3px 0 0;font-size:13px;color:var(--mute)}
+.hs .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.hs .st.key{border:2px solid var(--g)}.hs .st.off{opacity:.6}.hs .st.off .no{background:var(--mute)}
+.hs .res{background:var(--g);color:#fff;border-radius:12px;padding:12px 14px}.hs .res small{display:block;opacity:.9}.hs .res b{display:block;font-size:clamp(22px,3vw,28px);font-family:"Anek Bangla","Noto Sans Bengali",sans-serif}.hs .res span{font-size:14px}
+.hs .st.good .no{background:#1f8a4c}.hs .st.bad{border-color:var(--bad)}.hs .st.bad .no{background:var(--bad)}
 .pbox{background:var(--mist);border-radius:12px;padding:12px;margin-top:12px}
 #ped{width:100%;height:auto;aspect-ratio:6/5;max-height:460px;background:var(--card);border-radius:10px;touch-action:none;cursor:crosshair;display:block}
 #ped circle{cursor:grab}
@@ -171,6 +188,16 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
       <label>বেসমেন্ট সংখ্যা<select id="bsm"><option value="0">নেই</option><option value="1">১টি</option><option value="2">২টি</option><option value="3">৩টি</option><option value="4">৪টি</option><option value="5">৫টি</option><option value="6">৬টি</option></select></label>
       <label>নিচতলার উচ্চতা, ডিফল্ট (ফুট)<input type="number" id="gfh" value="10" step="any" min="7"></label>
       <label>অন্য তলার উচ্চতা, ডিফল্ট (ফুট)<input type="number" id="fh" value="10" step="any" min="7"></label>
+      <label class="chk" style="grid-column:1/-1"><input type="checkbox" id="mz"> নিচতলায় মেজানাইন ফ্লোর থাকবে</label>
+      <label class="mzx" hidden>মেজানাইনের আয়তন (নিচতলার %)<input type="number" id="mzP" value="33" step="any" min="1" max="100"></label>
+      <label class="mzx" hidden>মেজানাইনের নিচের উচ্চতা (ফুট)<input type="number" id="mzB" value="10" step="any" min="6"></label>
+      <label class="mzx" hidden>মেজানাইনের ওপরের উচ্চতা (ফুট)<input type="number" id="mzA" value="9" step="any" min="6"></label>
+      <p class="hint mzx" hidden style="grid-column:1/-1;margin:0" id="mzHint"></p>
+      <label class="bsx">বেসমেন্টের ধরন (বিধি ১৪(১))<select id="bType"><option value="full">বেসমেন্ট — ভূ-গর্ভস্থ তলা</option><option value="semi">অর্ধ-বেসমেন্ট — হাফ বেসমেন্ট</option></select></label>
+      <label><span id="bAboveL">প্লিন্থ: রোড লেভেল থেকে নিচতলার মেঝে (ফুট)</span><input type="number" id="bAbove" value="0" step="any" min="0"></label>
+      <label class="bsx">মাটির নিচে অংশ (ফুট)<input type="number" id="bBelow" value="10" step="any" min="0"></label>
+      <p class="hint" style="grid-column:1/-1;margin:0" id="bHint"></p>
+      <label>সামনে বাড়তি খোলা জায়গা (ফুট, ঐচ্ছিক)<input type="number" id="fExtra" value="0" step="any" min="0"></label>
       <label>প্রতি তলার আয়তন (বর্গফুট)<input type="number" id="fparea" value="" step="any" min="0" placeholder="সর্বোচ্চ অনুমোদিত"></label>
       <label>ছাদে নির্মাণ (শীর্ষ তলার আয়তনের %)<input type="number" id="roofP" value="20" step="any" min="0" max="100"></label>
       <label>ছাদের অংশ বিক্রয়যোগ্য (%)<input type="number" id="roofS" value="100" step="any" min="0" max="100"></label>
@@ -182,6 +209,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
       <label>ফ্ল্যাটের আনুমানিক আয়তন (ব.ফু.)<input type="number" id="uSz" value="1400" min="300" step="any"></label>
     </div>
     <p class="hint">বাণিজ্যিক তলা (দোকান, অফিস, রেস্তোরাঁ) পুরোটা একটা ইউনিট ধরা হয়। প্রতিটি তলার ইউনিট সংখ্যা ভাগাভাগির টেবিলে আলাদা করে বদলানো যায়।</p>
+    <div class="assign" style="margin-bottom:12px"><b style="display:block;margin-bottom:6px">কত উচ্চতা পাবেন — বিধি ১২ অনুযায়ী হিসাব</b><div id="htBox"></div></div>
     <div class="assign">
       <b style="display:block;margin-bottom:6px">পার্কিং ও বেসমেন্ট — বিধি ১৩</b>
       <div class="btns" style="margin:0 0 8px">
@@ -253,10 +281,22 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <div class="f">
       <label>অপ্রত্যাশিত খরচ (নির্মাণের %)<input type="number" id="cont" value="5" step="any"></label>
       <label>বিপণন ও বিক্রয় (বিক্রয়ের %)<input type="number" id="mkt" value="2" step="any"></label>
-      <label>অর্থায়ন খরচ (মোট খরচের %)<input type="number" id="fin" value="4" step="any"></label>
+      <label id="finw">অর্থায়ন খরচ (মোট খরচের %)<input type="number" id="fin" value="4" step="any"></label>
       <label>বিক্রয়যোগ্য অংশ, তলার ডিফল্ট (%)<input type="number" id="eff" value="100" step="any"></label>
     </div>
     <p class="hint">বিক্রয়যোগ্য অংশ ১০০% মানে কমন স্পেসের ভাগসহ পুরো আয়তনটাই বিক্রি হবে, যেভাবে সাধারণত বিক্রি হয়। শুধু নেট এরিয়া বিক্রি হলে ৮০–৮৫% দিন।</p>
+      <div class="assign" style="margin-top:12px">
+      <label class="chk"><input type="checkbox" id="loan"> ব্যাংক লোন নেব</label>
+      <div class="f lnx" hidden style="margin-top:8px">
+        <label>লোনের পরিমাণ (৳)<input type="number" id="lnAmt" value="30000000" step="any" min="0"></label>
+        <label>বার্ষিক সুদের হার (%)<input type="number" id="lnRate" value="12" step="any" min="0"></label>
+        <label>মেয়াদ (বছর)<input type="number" id="lnYrs" value="5" step="any" min="0.5"></label>
+        <label>পরিশোধের ধরন<select id="lnType"><option value="emi">মাসিক সমান কিস্তি (EMI)</option><option value="bullet">প্রতি মাসে শুধু সুদ, মেয়াদ শেষে আসল</option></select></label>
+        <label>প্রসেসিং ফি ও অন্যান্য চার্জ (লোনের %)<input type="number" id="lnFee" value="0" step="any" min="0"></label>
+      </div>
+      <div id="lnBox" class="lnx" hidden></div>
+      <p class="hint" style="margin-bottom:0">লোন চালু করলে উপরের "অর্থায়ন খরচ (%)" এর বদলে লোনের মোট সুদ ও চার্জ খরচ হিসেবে ধরা হয়।</p>
+    </div>
   </fieldset>
 
   <details><summary>বিধিমালার প্যারামিটার (প্রয়োজনে বদলান)</summary>
@@ -290,6 +330,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 </style>
 <aside class="out"><div>
   <svg id="plan" viewBox="0 0 520 420" role="img" aria-label="সাইট প্ল্যান"></svg>
+  <svg id="elev" viewBox="0 0 520 440" role="img" aria-label="ভবনের উচ্চতার সেকশন নকশা" style="width:100%;height:auto;display:block;background:var(--mist);border-radius:14px;margin-bottom:14px"></svg>
   <div class="kpis" id="kpis"></div>
   <ul class="checks" id="checks"></ul>
 </div></aside>
@@ -320,7 +361,7 @@ section.rep h2{font-size:clamp(28px,3.4vw,40px)}
 .page table{width:100%;border-collapse:collapse;font-size:12px}
 .page td,.page th{border:1px solid #cfd8e3;padding:3px 6px;text-align:left;vertical-align:top}
 .page th{background:#eaf1fa;font-weight:600}
-.page .r{text-align:right}
+.page .r{text-align:right}.page td small{font-size:10.5px;line-height:1.35;display:inline-block}
 .page .vb{display:flex;gap:12px;margin-top:12px}
 .page .vb>div{flex:1;border:1px solid #cfd8e3;padding:7px 10px}
 .page .vb b{display:block;font-size:17px;font-family:"Anek Bangla","Noto Sans Bengali",sans-serif}
@@ -390,7 +431,7 @@ const DEF_ONE=[["ফাইল প্রস্তুত ও নকশা অন�
 const DEF_SITE=[["সাইট ইঞ্জিনিয়ার (বেতন)",1,45000],["সাইট সুপারভাইজার",1,25000],["নিরাপত্তা প্রহরী",2,12000],["সাইটের বিদ্যুৎ বিল",1,15000],["সাইটের পানি বিল",1,3000],["ইঞ্জিনিয়ার / স্টাফ যাতায়াত (কনভেয়েন্স)",1,10000],["ইঞ্জিনিয়ার / স্টাফ থাকা-খাওয়া",1,20000],["সাইট অফিস ও যোগাযোগ",1,5000]];
 const BN="০১২৩৪৫৬৭৮৯",bn=n=>String(n).replace(/\d/g,d=>BN[d]);
 const ORD=["নিচতলা","১ম তলা","২য় তলা","৩য় তলা","৪র্থ তলা","৫ম তলা","৬ষ্ঠ তলা","৭ম তলা","৮ম তলা","৯ম তলা","১০ম তলা"];
-const lab=k=>k==="R"?"ছাদ":k[0]==="B"?"বেসমেন্ট-"+bn(k.slice(1)):k==="G"?"নিচতলা":(ORD[+k.slice(1)]||bn(k.slice(1))+"তম তলা");
+const lab=k=>k==="M"?"মেজানাইন":k==="R"?"ছাদ":k==="B1"&&$("bType").value==="semi"?"অর্ধ-বেসমেন্ট":k[0]==="B"?"বেসমেন্ট-"+bn(k.slice(1)):k==="G"?"নিচতলা":(ORD[+k.slice(1)]||bn(k.slice(1))+"তম তলা");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const v=id=>{const n=parseFloat($(id).value);return isFinite(n)?n:0};
 const tk=n=>"৳ "+bn(Math.round(n).toLocaleString("en-IN"));
@@ -410,8 +451,8 @@ function load(){try{applyState(JSON.parse(localStorage.getItem(KEY)||"null"))}ca
 function applyState(o){if(!o)return;ids.forEach(i=>{if(o[i]===undefined)return;const e=$(i);e.type==="checkbox"?e.checked=o[i]:e.value=o[i]});if(o.S&&o.S.rows)S=Object.assign(S,o.S);if(!S.poly.roads)S.poly.roads={};if(o.shape===undefined&&!o.depth)$("shape").value="area"}
 function stateObj(){const o={};ids.forEach(i=>{const e=$(i);o[i]=e.type==="checkbox"?e.checked:e.value});o.S=S;o.app="sara-feasibility";o.v=1;return o}
 
-function keys(){const n=Math.max(1,Math.round(v("floors"))),b=+$("bsm").value,k=[];for(let i=b;i>=1;i--)k.push("B"+i);k.push("G");for(let i=1;i<n;i++)k.push("F"+i);if(v("roofP")>0)k.push("R");return k}
-function defUse(k){const t=$("btype").value;if(k==="R")return"roof";if(k[0]==="B")return"park";if(k==="G")return t==="res"||t==="mix"?"park":"shop";return t==="res"||t==="mix"?"res":t==="com"||t==="comg"?"off":"off"}
+function keys(){const n=Math.max(1,Math.round(v("floors"))),b=+$("bsm").value,k=[];for(let i=b;i>=1;i--)k.push("B"+i);k.push("G");if($("mz").checked)k.push("M");for(let i=1;i<n;i++)k.push("F"+i);if(v("roofP")>0)k.push("R");return k}
+function defUse(k){const t=$("btype").value;if(k==="R")return"roof";if(k==="M"){const g=S.rows.G&&S.rows.G.use;return g&&g!=="park"?g:(t==="res"?"off":"shop")}if(k[0]==="B")return"park";if(k==="G")return t==="res"||t==="mix"?"park":"shop";return t==="res"||t==="mix"?"res":t==="com"||t==="comg"?"off":"off"}
 const saleRate=u=>USES[u][2]?v(USES[u][2]):0;
 const consRate=k=>k[0]==="B"?v("bcb"):v("bc");
 
@@ -442,26 +483,54 @@ function authority(){
 }
 
 // ---------- rule 12 height ----------
-function heightMax(W,front){
-  const S2=2*(W+front);
-  const H1=S2<7.6?S2:9.5+3*Math.floor((S2-7.6)/3+1e-9);
-  const cap=W>=23?Infinity:W>=15.25?60.5:W>=10.67?42.5:W>=7.6?27.5:W>=4.55?18.5:Infinity;
-  return {S2,H1,cap,H:Math.min(H1,cap)};
+function heightMax(W,front){ // বিধি ১২(১): মূল বিধান + তিন শর্তাংশ
+  const S2=2*(W+front),k=S2<7.6?-1:Math.floor((S2-7.6)/3+1e-9);
+  const H1=k<0?S2:9.5+3*k,lo=k<0?null:7.6+3*k,hi=k<0?null:lo+2.99;
+  const capRow=W>=23?null:W>=15.25?[15.25,22.99,60.5]:W>=10.67?[10.67,15.24,42.5]:W>=7.6?[7.6,10.66,27.5]:W>=4.55?[4.55,7.59,18.5]:null;
+  const cap=capRow?capRow[2]:Infinity,unl=W>=23;
+  const H=unl?Infinity:Math.min(H1,cap);
+  // পরের ধাপের জন্য সামনে কত বাড়তি জায়গা লাগবে (প্রথম শর্তাংশ)
+  const nextS2=k<0?7.6:lo+3,needF=nextS2/2-W-front,nextH=k<0?9.5:H1+3;
+  return {S2,H1,k,lo,hi,capRow,cap,unl,H,needF,nextH,limitedBy:unl?"unl":H1<=cap?"p1":"p2"};
 }
+function htData(){const h=R.h,ft=m=>f1(m/FT,1);
+  const steps=[
+   {t:"সামনের রাস্তার প্রস্থ",v:`${f1(R.W,2)} মি. (${ft(R.W)} ফুট)`,n:"বিধি ১২-এর ব্যাখ্যা: সাইটের পাশে রাস্তার অন্তত ১০০ মি. দৈর্ঘ্যে যে প্রস্থ সবচেয়ে কম, সেটাই রাস্তার প্রস্থ।"},
+   {t:"ভবন ও রাস্তার মধ্যবর্তী খোলা জায়গা",v:`${f1(R.front,2)} মি. (${ft(R.front)} ফুট)`,n:"সামনের সেটব্যাক (বিধি ৮(৫))"+(v("fExtra")>0?`, সাথে ইচ্ছাকৃত বাড়তি ${f1(v("fExtra"),1)} ফুট`:"")+"।"},
+   {t:"মূল বিধান — বিধি ১২(১)",v:`২ × (${f1(R.W,2)} + ${f1(R.front,2)}) = ${f1(h.S2,2)} মি.`,n:"ইমারতের সর্বাধিক উচ্চতা সামনের রাস্তার প্রস্থ ও খোলা জায়গার যোগফলের দুইগুণের বেশি হবে না।"},
+   {t:"প্রথম শর্তাংশ — দুইগুণের ধাপ",v:h.k<0?`${f1(h.H1,2)} মি.`:`${f1(h.lo,2)}–${f1(h.hi,2)} মি. ধাপ → ${f1(h.H1,2)} মি.`,n:h.k<0?"দুইগুণ ৭.৬০ মি.-এর কম, তাই মূল বিধানের মানটাই সীমা।":"৭.৬০–১০.৫৯ মি. হলে ৯.৫০ মি.; ১০.৬০–১৩.৫৯ হলে ১২.৫০; ১৩.৬০–১৬.৫৯ হলে ১৫.৫০; এভাবে দুইগুণ প্রতি ৩.০০ মি. বাড়লে উচ্চতা ৩.০০ মি. বাড়ে।",key:!h.unl&&h.limitedBy==="p1"},
+   {t:"দ্বিতীয় শর্তাংশ — রাস্তার প্রস্থের সীমা",v:h.unl?"প্রযোজ্য নয়":h.capRow?`${f1(h.capRow[0],2)}–${f1(h.capRow[1],2)} মি. সারি → ${f1(h.cap,2)} মি.`:"প্রযোজ্য নয়",n:"রাস্তা ৪.৫৫–৭.৫৯ মি.: ১৮.৫০ মি.; ৭.৬০–১০.৬৬: ২৭.৫০; ১০.৬৭–১৫.২৪: ৪২.৫০; ১৫.২৫–২২.৯৯: ৬০.৫০ মি.। প্রথম শর্তাংশের উচ্চতা এর চেয়ে কম হলে সেটাই থাকে।"+(!h.unl&&!h.capRow?" এখানে রাস্তা ৪.৫৫ মি.-এর কম, তাই এই সারিতে পড়ে না।":""),key:!h.unl&&h.limitedBy==="p2",off:h.unl||!h.capRow},
+   {t:"তৃতীয় শর্তাংশ — ২৩ মি. বা চওড়া রাস্তা",v:h.unl?"উচ্চতার কোনো সীমা নেই":"প্রযোজ্য নয়",n:"সাইটের পাশের রাস্তা ২৩.০০ মি. বা চওড়া হলে উচ্চতার কোনো সীমা থাকবে না।",key:h.unl,off:!h.unl}];
+  const why=h.unl?"তৃতীয় শর্তাংশ প্রযোজ্য, তাই বিধি ১২(১)-এ উচ্চতার সীমা নেই।":h.limitedBy==="p1"?"প্রথম শর্তাংশ (রাস্তা + সামনের খোলা জায়গা) এখানে সীমা ঠিক করছে।":"দ্বিতীয় শর্তাংশ (রাস্তার প্রস্থ) এখানে সীমা ঠিক করছে; সামনে বেশি জায়গা ছাড়লেও উচ্চতা বাড়বে না।";
+  const tip=!h.unl&&h.limitedBy==="p1"&&h.nextH<=h.cap+1e-9&&h.needF>0?`সামনে আরও ${f1(h.needF,2)} মি. (${ft(h.needF)} ফুট) খোলা জায়গা রাখলে সর্বোচ্চ উচ্চতা ${f1(h.nextH,2)} মি. (${ft(h.nextH)} ফুট) হবে।`:"";
+  const res=h.unl?"সীমাহীন":`${f1(h.H,2)} মি. = ${ft(h.H)} ফুট`;
+  const fl=isFinite(h.H)?`আপনার তলার উচ্চতা ধরে রোড লেভেল থেকে ${bn(R.nMax)} তলা পর্যন্ত`:"তলার সংখ্যায় সীমা নেই";
+  const ok=!isFinite(h.H)||R.Hreq<=h.H+1e-9;
+  return{steps,why,tip,res,fl,ok,prop:`প্রস্তাবিত ${f1(R.Hreq/FT,1)} ফুট (${f1(R.Hreq,2)} মি.)`+(isFinite(h.H)?(ok?` — সীমার মধ্যে, আরও ${f1((h.H-R.Hreq)/FT,1)} ফুট বাকি`:` — সীমার চেয়ে ${f1((R.Hreq-h.H)/FT,1)} ফুট বেশি`):"")}}
+function htSteps(rep){const D=htData();
+  if(rep)return `<table><tr><th style="width:5%">#</th><th style="width:38%">ধাপ</th><th>হিসাব</th></tr>${D.steps.map((x,i)=>`<tr${x.key?' style="background:#eaf1fa"':""}><td>${bn(i+1)}</td><td><b>${x.t}</b><br><small>${x.n}</small></td><td class="r"${x.off?' style="color:#888"':""}>${x.v}</td></tr>`).join("")}
+  <tr><th colspan="2">অনুমোদনযোগ্য সর্বোচ্চ উচ্চতা (বিধি ১২)</th><th class="r">${D.res}<br><small>${D.fl}</small></th></tr>
+  <tr><td colspan="2">প্রস্তাবিত উচ্চতা (রোড লেভেল থেকে, মাটির ওপরের অংশসহ)</td><td class="r ${D.ok?"ok":"no"}">${D.prop}</td></tr></table>
+  <p style="margin:6px 0 0;font-size:12px">${D.why} ${D.tip} বিধি ১২(২): সরকার গেজেট দিয়ে কোনো এলাকার উচ্চতা আলাদাভাবে নিয়ন্ত্রণ করতে পারে।</p>`;
+  return `<div class="hs">${D.steps.map((x,i)=>`<div class="st${x.key?" key":""}${x.off?" off":""}"><span class="no">${bn(i+1)}</span><div><small>${x.t}</small><b>${x.v}</b><p>${x.n}</p></div></div>`).join("")}
+  <div class="res"><small>অনুমোদনযোগ্য সর্বোচ্চ উচ্চতা — বিধি ১২</small><b>${D.res}</b><span>${D.fl}</span></div>
+  <div class="st ${D.ok?"good":"bad"}"><span class="no">${D.ok?"✓":"!"}</span><div><small>আপনার প্রস্তাব</small><b>${D.prop}</b></div></div>
+  <p class="hint" style="margin:0">${D.why} ${D.tip?"<b>"+D.tip+"</b> “সামনে বাড়তি খোলা জায়গা” ঘরে দিয়ে দেখুন।":""} বিধি ১২(২): সরকার গেজেট দিয়ে কোনো এলাকার উচ্চতা আলাদাভাবে নিয়ন্ত্রণ করতে পারে।</p></div>`}
 function fee(m2,nonres){let f=FEE.find(x=>m2<=x[0])[1];return nonres?Math.max(1000,f):f}
 
 // ---------- floor table ----------
 let lastKeys="",force=false;
 function ensureRows(fp){
   const ks=keys();
-  ks.forEach(k=>{let r=S.rows[k];if(!r){r=S.rows[k]={use:defUse(k),c:consRate(k)};r.s=saleRate(r.use)}if(!r.ta)r.area=Math.round(fp);if(!r.th)r.h=k==="G"?v("gfh"):k==="R"?9:v("fh");if(!r.tsl)r.sl=k==="R"?v("roofS"):v("eff");if(!r.tun)r.un=r.use==="res"?(v("uRes")>0?Math.round(v("uRes")):Math.max(1,Math.floor((+r.area||fp)/Math.max(300,v("uSz"))))):r.use==="roof"||r.use==="park"?0:1;if(!r.tlo)r.lo=r.use==="park"?v("jvp"):(r.use==="res"||r.use==="roof")?v("jv"):v("jvc")});
+  ks.forEach(k=>{let r=S.rows[k];if(!r){r=S.rows[k]={use:defUse(k),c:consRate(k)};r.s=saleRate(r.use)}if(!r.ta)r.area=Math.round(fp);if(k==="B1")r.h=v("bAbove")+v("bBelow");else if(k==="G"&&$("mz").checked)r.h=v("mzB")+v("mzA");else if(k==="M")r.h=0;else if(!r.th)r.h=k==="G"?v("gfh"):k==="R"?9:v("fh");if(!r.tsl)r.sl=k==="R"?v("roofS"):v("eff");if(!r.tun)r.un=r.use==="res"?(v("uRes")>0?Math.round(v("uRes")):Math.max(1,Math.floor((+r.area||fp)/Math.max(300,v("uSz"))))):r.use==="roof"||r.use==="park"?0:1;if(!r.tlo)r.lo=r.use==="park"?v("jvp"):(r.use==="res"||r.use==="roof")?v("jv"):v("jvc")});
+  const rm=S.rows.M;if(rm&&ks.includes("M")&&!rm.ta)rm.area=Math.round((+S.rows.G.area||0)*v("mzP")/100);
   const top=ks.filter(k=>k==="G"||k[0]==="F").pop(),rr=S.rows.R;
   if(rr&&!rr.ta)rr.area=Math.round((+S.rows[top].area||0)*v("roofP")/100);
   return ks;
 }
 function drawRows(ks){
   $("ftb").innerHTML=ks.map(k=>{const r=S.rows[k];const uses=Object.entries(USES).filter(([u])=>k[0]!=="B"||u!=="res");
-  return `<tr class="${k[0]==="B"||k==="R"?"bs":""}"><td class="lb">${lab(k)}</td><td><select data-k="${k}" data-f="use">${uses.map(([u,x])=>`<option value="${u}"${r.use===u?" selected":""}>${x[0]}</option>`).join("")}</select></td><td><input type="number" step="any" data-k="${k}" data-f="h" value="${r.h}"></td><td><input type="number" step="any" data-k="${k}" data-f="area" value="${r.area}"></td><td><input type="number" step="any" data-k="${k}" data-f="c" value="${r.c}"></td><td class="cv" id="c_${k}"></td><td>${USES[r.use][2]?`<input type="number" step="any" data-k="${k}" data-f="s" value="${r.s}">`:r.use==="park"?`<small>গাড়ি প্রতি</small>`:`<small>বিক্রয় নয়</small>`}</td><td>${USES[r.use][2]||r.use==="park"?`<input type="number" step="any" data-k="${k}" data-f="sl" value="${r.sl}">`:""}</td><td class="cv" id="s_${k}"></td></tr>`}).join("");
+  return `<tr class="${k[0]==="B"||k==="R"||k==="M"?"bs":""}"><td class="lb">${lab(k)}</td><td><select data-k="${k}" data-f="use">${uses.map(([u,x])=>`<option value="${u}"${r.use===u?" selected":""}>${x[0]}</option>`).join("")}</select></td><td>${k==="M"?`<small>নিচতলার ভেতরে</small>`:`<input type="number" step="any" data-k="${k}" data-f="h" value="${r.h}"${k==="G"&&$("mz").checked||k==="B1"?" readonly":""}>`}</td><td><input type="number" step="any" data-k="${k}" data-f="area" value="${r.area}"></td><td><input type="number" step="any" data-k="${k}" data-f="c" value="${r.c}"></td><td class="cv" id="c_${k}"></td><td>${USES[r.use][2]?`<input type="number" step="any" data-k="${k}" data-f="s" value="${r.s}">`:r.use==="park"?`<small>গাড়ি প্রতি</small>`:`<small>বিক্রয় নয়</small>`}</td><td>${USES[r.use][2]||r.use==="park"?`<input type="number" step="any" data-k="${k}" data-f="sl" value="${r.sl}">`:""}</td><td class="cv" id="s_${k}"></td></tr>`}).join("");
   $("stb").innerHTML=ks.map(k=>{const r=S.rows[k],ok=USES[r.use][2]||r.use==="park";
   return `<tr class="${k[0]==="B"||k==="R"?"bs":""}"><td class="lb">${lab(k)}</td><td>${USES[r.use][0]}</td><td>${ok&&r.use!=="park"&&r.use!=="roof"?`<input type="number" step="1" min="1" data-k="${k}" data-f="un" value="${r.un||1}" style="min-width:64px">`:"-"}</td><td class="cv" id="q_${k}"></td><td>${ok?`<input type="number" step="any" min="0" max="100" data-k="${k}" data-f="lo" value="${+r.lo}">`:"-"}</td><td>${ok?`<input type="number" step="any" min="0" max="100" data-k="${k}" data-f="dv" value="${100-r.lo}">`:"-"}</td><td class="cv" id="l_${k}"></td><td class="cv" id="d_${k}"></td></tr>`}).join("");
 }
@@ -566,11 +635,33 @@ $("qGo").addEventListener("click",()=>{const AB=v("qAB"),BC=v("qBC"),CD=v("qCD")
   S.poly.pts=[A,B,C,D].map(p=>[+p[0].toFixed(2),+p[1].toFixed(2)]);S.poly.front=0;S.poly.roads={};$("qMsg").textContent="চতুর্ভুজ তৈরি হয়েছে।";polyChanged()});
 
 $("plan").addEventListener("click",e=>{const g=e.target.closest("[data-road]");if(!g)return;const c=$("rd"+g.dataset.road);if(c){c.checked=!c.checked;calc()}});
+function loanCalc(){
+  const on=$("loan").checked;document.querySelectorAll(".lnx").forEach(e=>e.hidden=!on);$("finw").hidden=on;if(!on)return null;
+  const P=v("lnAmt"),rate=v("lnRate"),n=Math.max(1,Math.round(v("lnYrs")*12)),r=rate/1200,type=$("lnType").value;
+  const emi=type==="emi"?(r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n):P*r;
+  let bal=P,yrs=[],yi=0,yp=0;for(let m=1;m<=n;m++){const it=bal*r,pr=type==="emi"?emi-it:(m===n?bal:0);yi+=it;yp+=pr;bal=Math.max(0,bal-pr);
+    if(m%12===0||m===n){yrs.push({y:Math.ceil(m/12),i:yi,p:yp,b:bal});yi=0;yp=0}}
+  const interest=yrs.reduce((t,x)=>t+x.i,0),fee=P*v("lnFee")/100;
+  return{P,rate,n,type,emi,lastPay:type==="bullet"?P+P*r:emi,interest,fee,cost:interest+fee,yrs};
+}
+function loanHTML(rep){const L=R.LN;if(!L)return"";const cls=rep?"":" class=\"jt\"";
+  return `<div class="${rep?"two":"jvg"}" style="margin-top:8px"><div class="${rep?"":"jvc"}"><table${cls}>
+  <tr><td>লোনের পরিমাণ</td><td class="r">${tk(L.P)}</td></tr><tr><td>সুদের হার · মেয়াদ</td><td class="r">বছরে ${f1(L.rate,2)}% · ${f1(L.n/12)} বছর (${bn(L.n)} কিস্তি)</td></tr>
+  <tr><td>${L.type==="emi"?"মাসিক কিস্তি (EMI)":"মাসিক সুদ"}</td><td class="r">${tk(L.emi)}</td></tr>${L.type==="bullet"?`<tr><td>শেষ কিস্তি (আসল + সুদ)</td><td class="r">${tk(L.lastPay)}</td></tr>`:""}
+  <tr><td>মোট সুদ</td><td class="r">${tk(L.interest)}</td></tr>${L.fee?`<tr><td>প্রসেসিং ফি ও চার্জ</td><td class="r">${tk(L.fee)}</td></tr>`:""}
+  <tr><th>ব্যাংককে মোট পরিশোধ</th><th class="r">${tk(L.P+L.interest+L.fee)}</th></tr>
+  <tr><td>নিজস্ব বিনিয়োগ লাগবে (মোট খরচ − লোন)</td><td class="r">${tk(Math.max(0,R.cost-L.P))}</td></tr>
+  <tr><td>নিজস্ব বিনিয়োগের ওপর রিটার্ন</td><td class="r">${R.cost-L.P>0?f1(R.profit/(R.cost-L.P)*100)+"%":"-"}</td></tr></table></div>
+  <div class="${rep?"":"jvc"}"><div class="scroll"><table${cls}><tr><th>বছর</th><th class="r">সুদ</th><th class="r">আসল পরিশোধ</th><th class="r">বছর শেষে বাকি</th></tr>
+  ${L.yrs.map(x=>`<tr><td>${bn(x.y)}</td><td class="r">${tk(x.i)}</td><td class="r">${tk(x.p)}</td><td class="r">${tk(x.b)}</td></tr>`).join("")}</table></div></div></div>`}
 // ---------- main calc ----------
 let R={};
 function calc(){
   const bt=$("btype").value,B=BT[bt],nonres=!B.r;
-  $("adjw").hidden=!nonres;
+  {const nbs=+$("bsm").value,semi=$("bType").value==="semi";document.querySelectorAll(".bsx").forEach(e=>e.hidden=!nbs);
+   $("bAboveL").textContent=nbs?(semi?"অর্ধ-বেসমেন্ট":"বেসমেন্ট")+": রোড লেভেল থেকে মাটির ওপরে অংশ (ফুট)":"প্লিন্থ: রোড লেভেল থেকে নিচতলার মেঝে (ফুট)";}
+  $("adjw").hidden=!nonres;const mzOn=$("mz").checked;document.querySelectorAll(".mzx").forEach(e=>e.hidden=!mzOn);
+  if(mzOn)$("mzHint").textContent="নিচতলার মোট উচ্চতা = মেজানাইনের নিচে "+f1(v("mzB"))+" + ওপরে "+f1(v("mzA"))+" = "+f1(v("mzB")+v("mzA"))+" ফুট। মেজানাইনের আয়তন নির্মাণ খরচ, বিক্রি, ভাগাভাগি, পার্কিং আর অনুমোদন ফি সব হিসাবে যোগ হয়। বিধিমালা ১৯৯৬-এ মেজানাইনের আলাদা বিধান নেই; কর্তৃপক্ষ একে আলাদা তলা ধরবে কিনা জেনে নিন।";
   const jv=$("model").value==="jv";document.querySelectorAll(".jvx").forEach(e=>e.hidden=!jv);
   const shape=$("shape").value,unit=parseFloat($("aunit").value);let A,Fw,Dd,autoD=false,P=null;
   $("polyBox").hidden=shape!=="poly";document.querySelectorAll(".nopoly").forEach(e=>e.hidden=shape==="poly");
@@ -592,6 +683,7 @@ function calc(){
   let front=pvt?v("pFront"):Math.max(v("pFront"),v("pCentre")-W/2);refs.f=pvt?"বিধি ৮(৫): ব্যক্তিমালিকানাধীন রাস্তা, সীমানা থেকে "+v("pFront")+" মি.":"বিধি ৮(৫): রাস্তার কেন্দ্র থেকে "+v("pCentre")+" মি. বা সীমানা থেকে "+v("pFront")+" মি., যেটি বেশি";
   if(bt==="comg"){front=B.front;refs.f="বিধি ২০(১): সরকারি উন্নত এলাকা, শুধু নিচতলায় ১.৫ মি."}
   const adj=nonres&&$("adjres").checked;if(adj){side=Math.max(side,2.5);rear=Math.max(rear,2.5);refs.rs+="; বিধি ১০(৭): আবাসিক জমির পাশে ২.৫ মি."}
+  if(v("fExtra")>0){front+=v("fExtra")*FT;refs.f+="; সাথে ইচ্ছাকৃত বাড়তি "+f1(v("fExtra"),1)+" ফুট"}
   const ten=n>=10;
   if(ten){side=Math.max(side,v("p10s"));rear=Math.max(rear,v("p10r"));refs.rs+="; বিধি ২৫(৩): ১০+ তলা"}
   let sideL=side,sideR=side,rearU=rear,shallow=false;
@@ -620,14 +712,15 @@ function calc(){
   // rows
   const ks=ensureRows(fp);
   const roofHt=$("roofH").checked&&S.rows.R&&ks.includes("R")?(+S.rows.R.h||0)*FT:0;
-  const hts=ks.filter(k=>k==="G"||k[0]==="F").map(k=>(+S.rows[k].h||0)*FT),Hreq=hts.reduce((a,b)=>a+b,0)+roofHt;
-  let nMax=0,acc=roofHt;for(let i=0;i<300;i++){const hh=i<hts.length?hts[i]:fh;if(!(hh>0)||acc+hh>h.H+1e-9)break;acc+=hh;nMax++}
-  const sig=$("model").value+ks.map(k=>{const r=S.rows[k];return [k,r.use,r.area,r.h,r.c,r.s,r.sl,r.lo,r.un].join(":")}).join("|");
+  const hts=ks.filter(k=>k==="G"||k[0]==="F").map(k=>(+S.rows[k].h||0)*FT);let Hreq=hts.reduce((a,b)=>a+b,0)+roofHt;
+  const abvG=v("bAbove")*FT;Hreq+=abvG;const mainTop=hts.reduce((a,b)=>a+b,0)+abvG,roofRowH=S.rows.R&&ks.includes("R")?(+S.rows.R.h||0)*FT:0;
+  let nMax=0,acc=roofHt+abvG;for(let i=0;i<300;i++){const hh=i<hts.length?hts[i]:fh;if(!(hh>0)||acc+hh>h.H+1e-9)break;acc+=hh;nMax++}
+  const sig=$("model").value+($("mz").checked?"m":"")+$("bType").value+ks.map(k=>{const r=S.rows[k];return [k,r.use,r.area,r.h,r.c,r.s,r.sl,r.lo,r.un].join(":")}).join("|");
   if(sig!==lastKeys&&(force||!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#ftb,#stb")))){drawRows(ks);lastKeys=sig;force=false}
   // per-floor money + parking demand
   const eff=v("eff")/100,carA=v("pCar");
   const rv={R:0,C:0,P:0},lv={R:0,C:0,P:0},la={R:0,C:0,P:0};let consB=0,loVal=0,sR=0,sC=0,gfa=0,above=0,cons=0,rev=0,sellA=0,cars=0,demand=0,comm=0,shopA=0,resInB=false,over=0;
-  const fl=ks.map(k=>{const r=S.rows[k],a=+r.area||0,am=a/SQ,u=r.use;gfa+=a;if(k==="G"||k[0]==="F")above+=a;
+  const fl=ks.map(k=>{const r=S.rows[k],a=+r.area||0,am=a/SQ,u=r.use;gfa+=a;if(k==="G"||k==="M"||k[0]==="F")above+=a;
     if(a>fpMax+1)over++;
     const c=a*(+r.c||0);cons+=c;if(k[0]==="B")consB+=c;let s=0,sa=0,car=0;
     const sl=(+r.sl||0)/100,lo=jv?(+r.lo||0)/100:0;
@@ -663,7 +756,8 @@ function calc(){
   const land=jv?(adjSign?0:sign)+rentTot:landVal+regAmt;
   const cont=cons*v("cont")/100;
   const base=land+cons+oneSum+siteSum+cont;
-  const mkt=devRev*v("mkt")/100,fin=(base+(adjSign?sign:0))*v("fin")/100;
+  const LN=loanCalc();
+  const mkt=devRev*v("mkt")/100,fin=LN?LN.cost:(base+(adjSign?sign:0))*v("fin")/100;
   const cost=base+mkt+fin,profit=devRev-cost,margin=devRev?profit/devRev*100:0,roi=cost?profit/cost*100:0,annual=roi*12/dur;
   const parkRev=rP-lv.P,devSell=sR+sC-la.R-la.C,devCars=Math.round(cars-la.P);
   const bePrice=devSell>0?Math.max(0,(cost-parkRev)/(devSell*(1-v("mkt")/100))):0;
@@ -671,7 +765,7 @@ function calc(){
   // checks
   const minRd=pvt?v("pRdp"):v("pRd");const ck=[];
   ck.push([W>=minRd?"ok":"no",`বিধি ৮(১): সামনের রাস্তা ${f1(W,2)} মি.; ন্যূনতম ${minRd} মি.`]);
-  ck.push([n<=nMax?"ok":"no",`বিধি ১২: প্রস্তাবিত উচ্চতা ${f1(Hreq,2)} মি. (${n} তলা); অনুমোদনযোগ্য সর্বোচ্চ ${isFinite(h.H)?f1(h.H,2)+" মি. ≈ "+nMax+" তলা":"সীমাহীন"}`]);
+  ck.push([n<=nMax?"ok":"no",`বিধি ১২: প্রস্তাবিত উচ্চতা ${f1(Hreq,2)} মি. (${bn(n)} তলা); অনুমোদনযোগ্য সর্বোচ্চ ${isFinite(h.H)?f1(h.H,2)+" মি. ≈ "+bn(nMax)+" তলা":"সীমাহীন"}`]);
   if(shape==="poly"&&!P)ck.push(["no","বহুভুজে অন্তত ৩টি কোণ দিন"]);
   ck.push([bw>=3&&bd>=3?"ok":"no",P?`সেটব্যাকের পর ভবনের জায়গা ${f1(fpMax,0)} ব.ফু. (সর্বোচ্চ বিস্তার ${f1(Math.max(bw,0)/FT)} × ${f1(Math.max(bd,0)/FT)} ফুট)`:`সেটব্যাকের পর ফুটপ্রিন্ট ${f1(Math.max(bw,0)/FT)} × ${f1(Math.max(bd,0)/FT)} ফুট = ${f1(fpMax,0)} ব.ফু.`]);
   if(P)ck.push(["wn","অনিয়মিত জমি: প্রতিটি বাহু থেকে ভেতরে সেটব্যাক সরিয়ে ভবনের জায়গা হিসাব করা হয়েছে। রাস্তার বাহু = সামনে, তার বিপরীত দিকের বাহু = পেছন, বাকিগুলো পাশ (বিধি ৮(৬), ৮(৭))। ভেতরে ঢোকা (অবতল) আকারে স্থপতি দিয়ে যাচাই করুন।"]);
@@ -696,11 +790,11 @@ function calc(){
   ck.push([profit>0?"ok":"no",`নিট মুনাফা ${cr(profit)} টাকা (মার্জিন ${f1(margin)}%)`]);
   // JV analysis
   const mF=v("mkt")/100,fF=v("fin")/100,tF=v("tgt")/100,baseEx=cons+oneSum+siteSum+cont;
-  const Bc=base+(base+(adjSign?sign:0))*fF;
+  const Bc=base+(LN?LN.cost:(base+(adjSign?sign:0))*fF);
   const sBE=rev>0?1-Bc/(rev*(1-mF)):0,sT=rev>0&&1-mF-tF>0?1-Bc/(rev*(1-mF-tF)):0;
   const loCash=(adjSign?0:sign)+rentTot,loTotal=loVal+loCash,loGain=loTotal-landVal;
   const ratios=[30,35,40,45,50,55,60,65].map(pc=>{const x=pc/100,dr=rev*(1-x),pf=dr*(1-mF)-Bc;return{pc,lo:rev*x+loCash,mult:landVal?(rev*x+loCash)/landVal:0,pf,mg:dr?pf/dr*100:0}});
-  const baseBuy=baseEx+landVal+regAmt,profitBuy=rev*(1-mF)-baseBuy*(1+fF),roiBuy=baseBuy?profitBuy/(baseBuy*(1+fF)+rev*mF)*100:0;
+  const baseBuy=baseEx+landVal+regAmt,finBuy=LN?LN.cost:baseBuy*fF,profitBuy=rev*(1-mF)-baseBuy-finBuy,roiBuy=baseBuy?profitBuy/(baseBuy+finBuy+rev*mF)*100:0;
   // compensation: area share vs value share (floors only, parking separate)
   let Af=0,Lf=0,aRs=0,vRs=0,aCs=0,vCs=0;fl.forEach(x=>{if(x.car||!x.sa)return;const r=S.rows[x.k];Af+=x.sa;Lf+=x.sa*x.lo/100;if(r.use==="res"||r.use==="roof"){aRs+=x.sa;vRs+=x.s}else{aCs+=x.sa;vCs+=x.s}});
   const revF=rev-rv.P,loF=loVal-lv.P,aSh=Af?Lf/Af:0,vSh=revF?loF/revF:0,gap=aSh*revF-loF;
@@ -709,14 +803,14 @@ function calc(){
     needR:rv.R?Math.min(1,(aSh*revF-lv.C)/rv.R):0,
     opts:gap>1?[["ল্যান্ডওনারকে অতিরিক্ত ফ্ল্যাট আয়তন",f1(gap/resRate,0)+" ব.ফু. ফ্ল্যাট",gap*(1-v("mkt")/100)],
       ["দোকান / অফিসের একটা অংশ ল্যান্ডওনারকে",comRate?f1(gap/comRate,0)+" ব.ফু. দোকান / অফিস":"-",gap*(1-v("mkt")/100)],
-      ["নগদ ক্ষতিপূরণ (সাইনিং মানি বাড়িয়ে বা হস্তান্তরের সময়)",tk(gap)+" নগদ",gap*(1+v("fin")/100)],
+      ["নগদ ক্ষতিপূরণ (সাইনিং মানি বাড়িয়ে বা হস্তান্তরের সময়)",tk(gap)+" নগদ",gap*(1+(LN?LN.rate/100:v("fin")/100))],
       ["অতিরিক্ত পার্কিং",v("bp")?bn(Math.ceil(gap/v("bp")))+"টি গাড়ির জায়গা":"-",gap*(1-v("mkt")/100)],
       ["অর্ধেক ফ্ল্যাট আয়তন + অর্ধেক নগদ",f1(gap/2/resRate,0)+" ব.ফু. + "+tk(gap/2),gap/2*(1-v("mkt")/100)+gap/2*(1+v("fin")/100)]]:[]};
-  const JV={CP,sr,sc,sp,sign,adjSign,rentTot,landVal,loVal,loCash,loTotal,loGain,mult:landVal?loTotal/landVal:0,loRes:la.R,loCom:la.C,loCars:cars-devCars,rR,rC,rP,lR:lv.R,lC:lv.C,lP:lv.P,sBE,sT,ratios,profitBuy,roiBuy,baseBuy,peak:cost-mkt};
+  const JV={finBuy,CP,sr,sc,sp,sign,adjSign,rentTot,landVal,loVal,loCash,loTotal,loGain,mult:landVal?loTotal/landVal:0,loRes:la.R,loCom:la.C,loCars:cars-devCars,rR,rC,rP,lR:lv.R,lC:lv.C,lP:lv.P,sBE,sT,ratios,profitBuy,roiBuy,baseBuy,peak:cost-mkt};
   if(jv&&share>sT&&sT>0)ck.push(["wn",`ল্যান্ডওনারের গড় শেয়ার ${f1(share*100)}%; ডেভেলপারের ${f1(tF*100,0)}% মার্জিন রাখতে সর্বোচ্চ ${f1(sT*100)}% দেওয়া যায়`]);
   const hard=ck.some(c=>c[0]==="no"&&!c[1].startsWith("নিট"));
   const verdict=hard?["শর্তসাপেক্ষ / অসম্ভাব্য","বিধিমালার কিছু শর্ত পূরণ হচ্ছে না"]:profit<=0?["আর্থিকভাবে অসম্ভাব্য","খরচ আয়ের চেয়ে বেশি"]:margin<12?["প্রান্তিক","মার্জিন ১২%-এর কম"]:["সম্ভাব্য (Feasible)","বিধিমালা ও আর্থিক দুটো দিকেই"];
-  R={feeAuto,consB,PK,roads,rd,edgeSb,maxOther,P,off,shape,JV,devCars,bt,B,A,Am,Fw,Dd,autoD,W,n,nb,gfh,fh,front,rear:rearU,sideL,sideR,shallow,band,bw,bd,fpMax,fp,h,Hreq,nMax,fl,gfa,above,cons,rev,devRev,land,landBase,landReg,jv,share,cont,mkt,fin,oneSum,feeAmt,siteSum,siteMonthly,dur,cost,profit,margin,roi,annual,ck,verdict,sellA,devSell,cars,carsReq,bePrice,corner,auth:au,ten,refs,pvt,nonres};
+  R={mainTop,roofRowH,abvG,LN,feeAuto,consB,PK,roads,rd,edgeSb,maxOther,P,off,shape,JV,devCars,bt,B,A,Am,Fw,Dd,autoD,W,n,nb,gfh,fh,front,rear:rearU,sideL,sideR,shallow,band,bw,bd,fpMax,fp,h,Hreq,nMax,fl,gfa,above,cons,rev,devRev,land,landBase,landReg,jv,share,cont,mkt,fin,oneSum,feeAmt,siteSum,siteMonthly,dur,cost,profit,margin,roi,annual,ck,verdict,sellA,devSell,cars,carsReq,bePrice,corner,auth:au,ten,refs,pvt,nonres};
   if($("pkAuto").checked&&!window._auto){const gp=$("pkG").value==="park",nb=gp?PK.needA:PK.needB,G=S.rows.G,wantG=gp?"park":PK.altU;
     const want=Math.max(isFinite(nb)?nb:0,+(S.bsmUser||0));let ch=false;if(want<=6&&String(want)!==$("bsm").value){$("bsm").value=String(want);ch=true}
     if(G.use!==wantG){G.use=wantG;G.s=saleRate(wantG);G.tlo=0;G.tun=0;ch=true}
@@ -725,6 +819,46 @@ function calc(){
   render();save();
 }
 
+function elevSVG(){
+  const W=520,H=440,ks=R.fl.map(x=>x.k),row=k=>S.rows[k],ft=m=>m/FT;
+  const up=ks.filter(k=>k==="G"||k[0]==="F"),bs=ks.filter(k=>k[0]==="B").sort(),abv=ft(R.abvG);
+  const b1=row("B1"),below=bs.length?(v("bBelow")+bs.slice(1).reduce((t,k)=>t+(+row(k).h||0),0)):0;
+  const main=ft(R.mainTop),rf=ft(R.roofRowH),maxH=isFinite(R.h.H)?ft(R.h.H):0,top=Math.max(main+rf,maxH)*1.04;
+  const s=(H-62)/(top+below||1),gy=24+top*s,Y=f=>gy-f*s,x0=150,x1=350,cx=(x0+x1)/2;
+  const t=(x,y,str,a="start",fs=11,c="currentColor",w="400")=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${fs}" font-weight="${w}" fill="${c}" font-family="Noto Sans Bengali,sans-serif">${str}</text>`;
+  let g=`<rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="#8a7b62" fill-opacity=".18"/><line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="#3b3f45" stroke-width="2.5"/>${t(W-8,gy+14,"রোড লেভেল ±০",'end',10)}`;
+  // below ground
+  let yb=gy;if(bs.length){const b1b=v("bBelow");g+=`<rect x="${x0}" y="${Y(abv)}" width="${x1-x0}" height="${(abv+b1b)*s}" fill="#6b7a8f" fill-opacity=".55" stroke="#3b3f45"/>`+t(x0+6,Y(abv)+((abv+b1b)*s)/2+4,lab("B1")+" "+f1(abv+b1b,0)+"′",'start',10,"#fff");yb=gy+b1b*s;
+    bs.slice(1).forEach(k=>{const h=(+row(k).h||0)*s;g+=`<rect x="${x0}" y="${yb}" width="${x1-x0}" height="${h}" fill="#6b7a8f" fill-opacity=".75" stroke="#3b3f45"/>`+(h>12?t(x0+6,yb+h/2+4,lab(k)+" "+f1(+row(k).h,0)+"′",'start',10,"#fff"):"");yb+=h})}
+  else if(abv>0)g+=`<rect x="${x0}" y="${Y(abv)}" width="${x1-x0}" height="${abv*s}" fill="#6b7a8f" fill-opacity=".45" stroke="#3b3f45"/>`+(abv*s>11?t(x0+6,Y(abv/2)+4,"প্লিন্থ "+f1(abv,1)+"′",'start',10,"#fff"):"");
+  // floors
+  let acc=abv;up.forEach(k=>{const h=+row(k).h||0,y=Y(acc+h),hp=h*s;g+=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="${hp}" fill="#2360a5" fill-opacity="${k==="G"?.55:.85}" stroke="#fff" stroke-width="1"/>`;
+    if(k==="G"&&$("mz").checked){const ym=Y(acc+v("mzB"));g+=`<line x1="${x0}" y1="${ym}" x2="${x0+(x1-x0)*v("mzP")/100}" y2="${ym}" stroke="#fff" stroke-width="2" stroke-dasharray="5 3"/>`+(hp>26?t(x0+6,ym-3,"মেজানাইন",'start',9,"#fff"):"")}
+    const ly=k==="G"&&$("mz").checked?y+hp-6:y+hp/2+4;if(hp>11)g+=t(x0+6,ly,lab(k),'start',Math.min(11,hp-2),"#fff")+t(x1-6,y+hp/2+4,f1(h,1)+"′",'end',Math.min(11,hp-2),"#fff");acc+=h});
+  if(rf>0){const rw=(x1-x0)*.38;g+=`<rect x="${cx-rw/2}" y="${Y(main+rf)}" width="${rw}" height="${rf*s}" fill="#2360a5" fill-opacity=".45" stroke="#2360a5"/>`+(rf*s>11?t(cx,Y(main+rf/2)+4,"ছাদের অংশ",'middle',9,"#fff"):"")}
+  // dimensions
+  const dim=(x,f0,f1v,label,c)=>`<line x1="${x}" y1="${Y(f0)}" x2="${x}" y2="${Y(f1v)}" stroke="${c}" stroke-width="1.5"/><line x1="${x-5}" y1="${Y(f1v)}" x2="${x+5}" y2="${Y(f1v)}" stroke="${c}" stroke-width="1.5"/><line x1="${x-5}" y1="${Y(f0)}" x2="${x+5}" y2="${Y(f0)}" stroke="${c}" stroke-width="1.5"/>`+t(x+8,(Y(f0)+Y(f1v))/2+4,label,'start',11,c,"700");
+  g+=`<line x1="${x1}" y1="${Y(main)}" x2="${x1+30}" y2="${Y(main)}" stroke="currentColor" stroke-opacity=".5"/>`+dim(x1+24,0,main,f1(main,1)+" ফুট",'currentColor')+t(x1+32,(Y(0)+Y(main))/2+18,f1(R.mainTop,2)+" মি.",'start',10);
+  if(rf>0)g+=t(x1+8,Y(main+rf)+4,"ছাদের অংশসহ "+f1(main+rf,1)+"′",'start',10);
+  // বাম পাশে: রোড লেভেল থেকে বেসমেন্ট/প্লিন্থের ওপরের অংশ, আর মাটির নিচের গভীরতা
+  const ldim=(x,f0,fa,l1,l2,c)=>`<line x1="${x}" y1="${Y(f0)}" x2="${x}" y2="${Y(fa)}" stroke="${c}" stroke-width="1.5"/><line x1="${x-5}" y1="${Y(f0)}" x2="${x+5}" y2="${Y(f0)}" stroke="${c}" stroke-width="1.5"/><line x1="${x-5}" y1="${Y(fa)}" x2="${x+5}" y2="${Y(fa)}" stroke="${c}" stroke-width="1.5"/>`+t(x-8,(Y(f0)+Y(fa))/2,l1,'end',10.5,c,"700")+(l2?t(x-8,(Y(f0)+Y(fa))/2+13,l2,'end',9.5,c):"");
+  if(abv>0){const xd=x0-14,ty=Math.min(Y(abv)-26,gy-34);g+=`<line x1="${xd}" y1="${Y(0)}" x2="${xd}" y2="${Y(abv)}" stroke="#b45309" stroke-width="2"/><line x1="${xd-5}" y1="${Y(abv)}" x2="${x0}" y2="${Y(abv)}" stroke="#b45309" stroke-width="1.5"/><line x1="${xd}" y1="${Y(abv)}" x2="${xd-16}" y2="${ty+4}" stroke="#b45309"/>`+t(xd-18,ty-22,bs.length?lab("B1"):"প্লিন্থ",'end',10,"#b45309")+t(xd-18,ty-8,"রোড থেকে "+f1(abv,1)+" ফুট",'end',11,"#b45309","700")+t(xd-18,ty+6,"("+f1(abv*FT,2)+" মি.)",'end',9.5,"#b45309")}
+  else g+=t(x0-8,gy-6,bs.length?lab("B1")+": রোড লেভেলের সমান":"প্লিন্থ: রোড লেভেলের সমান",'end',9.5,"#b45309");
+  if(bs.length&&below>0){const xd=x0-14;g+=`<line x1="${xd}" y1="${Y(0)}" x2="${xd}" y2="${Y(-below)}" stroke="#3b3f45" stroke-width="2"/><line x1="${xd-5}" y1="${Y(-below)}" x2="${xd+5}" y2="${Y(-below)}" stroke="#3b3f45" stroke-width="1.5"/>`+t(xd-8,Math.max(Y(-below/2)+4,gy+14),"মাটির নিচে "+f1(below,1)+" ফুট",'end',10.5,"#3b3f45","700")}
+  if(maxH){g+=`<line x1="20" y1="${Y(maxH)}" x2="${W-10}" y2="${Y(maxH)}" stroke="#c62828" stroke-width="1.5" stroke-dasharray="7 5"/>`+t(x0-8,Y(maxH)-18,"সর্বোচ্চ অনুমোদিত",'end',10.5,"#c62828","700")+t(x0-8,Y(maxH)-5,"(বিধি ১২) "+f1(maxH,1)+"′ / "+f1(R.h.H,2)+" মি.",'end',10,"#c62828","700")}
+  return g+t(W/2,H-8,"সেকশন নকশা — স্কেল অনুযায়ী নয়, শুধু উচ্চতার অনুপাত",'middle',9.5);
+}
+function elevBlock(rep){const up=R.fl.filter(x=>x.k==="G"||x.k[0]==="F"),abv=R.abvG/FT,main=R.mainTop/FT,rf=R.roofRowH/FT,maxH=isFinite(R.h.H)?R.h.H/FT:null;
+  return `<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:start"><svg viewBox="0 0 520 440" style="width:100%;background:#eaf1fa;color:#111">${elevSVG()}</svg><table>
+  <tr><th>অংশ</th><th class="r">ফুট</th></tr>
+  <tr><td>${R.nb?lab("B1")+"-এর মাটির ওপরের অংশ":"প্লিন্থ"} (রোড লেভেল থেকে)</td><td class="r">${f1(abv,1)}</td></tr>
+  ${(()=>{const gr=[];up.forEach(x=>{const L=gr[gr.length-1];if(L&&x.k!=="G"&&L.k!=="G"&&L.h===x.h){L.n2=x.n;L.c++}else gr.push({k:x.k,n:x.n,h:x.h,c:1})});
+    return gr.map(g=>`<tr><td>${g.c>1?g.n+" – "+g.n2+" ("+bn(g.c)+"টি × "+f1(g.h,1)+")":g.n+(g.k==="G"&&$("mz").checked?" (মেজানাইনসহ)":"")}</td><td class="r">${f1(g.h*g.c,1)}</td></tr>`).join("")})()}
+  <tr><th>রোড লেভেল থেকে মূল ছাদ পর্যন্ত</th><th class="r">${f1(main,1)}<br><small>${f1(R.mainTop,2)} মি.</small></th></tr>
+  ${rf?`<tr><td>ছাদের অংশ (সিঁড়িঘর ইত্যাদি)${$("roofH").checked?"":" — উচ্চতায় ধরা হয়নি"}</td><td class="r">${f1(rf,1)}</td></tr><tr><td>ছাদের অংশসহ সর্বোচ্চ বিন্দু</td><td class="r">${f1(main+rf,1)}</td></tr>`:""}
+  <tr><td>অনুমোদনযোগ্য সর্বোচ্চ (বিধি ১২)</td><td class="r">${maxH!=null?f1(maxH,1):"সীমাহীন"}</td></tr>
+  ${maxH!=null?`<tr><th>${R.Hreq<=R.h.H+1e-9?"সীমার নিচে বাকি":"সীমার চেয়ে বেশি"}</th><th class="r ${R.Hreq>R.h.H+1e-9?"no":"ok"}">${f1(Math.abs(maxH-R.Hreq/FT),1)}</th></tr>`:""}
+  ${R.nb?`<tr><td>মাটির নিচে মোট গভীরতা</td><td class="r">${f1(v("bBelow")+R.fl.filter(x=>x.k[0]==="B"&&x.k!=="B1").reduce((t,x)=>t+x.h,0),1)}</td></tr>`:""}</table></div>`}
 function planPoly(){
   const G=R.P;if(!G)return"";const W=520,H=420,pad=34,roadH=46,F=G.ed[G.f];
   const tf=p=>{const q=sub(p,F.a);return[dot(q,F.e),dot(q,F.n)]};
@@ -771,10 +905,10 @@ function planSVG(ui){
 function render(){
   const au=R.auth;
   $("authbox").innerHTML=`<small>নকশা অনুমোদন দেবে</small><b>${esc(au.who)}</b><p>${esc(au.how)}</p>${au.notes.map(n=>`<p>• ${esc(n)}</p>`).join("")}`;
-  $("hi1").textContent=isFinite(R.h.H)?bn(R.nMax)+" তলা":"সীমাহীন";$("hi2").textContent=f1(R.gfa,0)+" ব.ফু.";
+  $("hi4").textContent=f1(R.mainTop/FT,1)+" ফুট";$("hi1").textContent=isFinite(R.h.H)?bn(R.nMax)+" তলা":"সীমাহীন";$("hi2").textContent=f1(R.gfa,0)+" ব.ফু.";
   if(R.jv){$("hi3l").textContent="ল্যান্ডওনার পাবেন";$("hi3").textContent=f1(R.JV.loRes+R.JV.loCom,0)+" ব.ফু."}else{$("hi3l").textContent="প্রতি তলা";$("hi3").textContent=f1(R.fpMax,0)+" ব.ফু."}
-  const p=$("plan");p.style.color=getComputedStyle(document.body).color;p.innerHTML=planSVG(true);
-  const K=[["প্রতি তলা (সর্বোচ্চ)",f1(R.fpMax,0)+" ব.ফু."],["ভূমি আচ্ছাদন",f1(R.fpMax/R.A*100)+"%"],["অনুমোদনযোগ্য তলা",isFinite(R.h.H)?R.nMax+" তলা":"সীমাহীন"],["মোট ফ্লোর এরিয়া",f1(R.gfa,0)+" ব.ফু."],["মোট খরচ",cr(R.cost)],["ডেভেলপারের আয়",cr(R.devRev)],["নিট মুনাফা",cr(R.profit),1],["ROI / মার্জিন",f1(R.roi)+"% / "+f1(R.margin)+"%"]];
+  const p=$("plan");p.style.color=getComputedStyle(document.body).color;p.innerHTML=planSVG(true);{const e=$("elev");e.style.color=p.style.color;e.innerHTML=elevSVG()}
+  const K=[["ভবনের উচ্চতা (রোড থেকে ছাদ)",f1(R.mainTop/FT,1)+" ফুট"],["অনুমোদনযোগ্য সর্বোচ্চ উচ্চতা",isFinite(R.h.H)?f1(R.h.H/FT,1)+" ফুট":"সীমাহীন"],["প্রতি তলা (সর্বোচ্চ)",f1(R.fpMax,0)+" ব.ফু."],["ভূমি আচ্ছাদন",f1(R.fpMax/R.A*100)+"%"],["অনুমোদনযোগ্য তলা",isFinite(R.h.H)?bn(R.nMax)+" তলা":"সীমাহীন"],["মোট ফ্লোর এরিয়া",f1(R.gfa,0)+" ব.ফু."],["মোট খরচ",cr(R.cost)],["ডেভেলপারের আয়",cr(R.devRev)],["নিট মুনাফা",cr(R.profit),1],["ROI / মার্জিন",f1(R.roi)+"% / "+f1(R.margin)+"%"]];
   if(R.jv)K.splice(6,0,["ল্যান্ডওনারের মোট প্রাপ্তি",cr(R.JV.loTotal)],["ল্যান্ডওনারের লাভ (জমির দামের বাইরে)",cr(R.JV.loGain)]);
   $("jvbox").innerHTML=R.jv?jvHTML(false):"";
   $("kpis").innerHTML=K.map(k=>`<div class="kpi${k[2]?" hl":""}"><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
@@ -787,6 +921,9 @@ function render(){
   S.site.forEach((o,i)=>{const e=$("st_"+i);if(e)e.textContent=tk((+o.q||0)*(+o.a||0)*R.dur)});
   if($("siteTot"))$("siteTot").textContent=tk(R.siteSum)+" ("+tk(R.siteMonthly)+"/মাস)";
   {const h=pkHTML(false);if(h!==window._pk){window._pk=h;$("pkBox").innerHTML=h}}
+  $("htBox").innerHTML=htSteps(false);
+  $("lnBox").innerHTML=loanHTML(false);
+  $("bHint").textContent=`ভবনের মোট উচ্চতা রোড লেভেল থেকে মাপা হয়: মাটির ওপরের অংশ ${f1(R.abvG/FT)} + তলাগুলো ${f1((R.Hreq-R.abvG)/FT)} = ${f1(R.Hreq/FT)} ফুট (${f1(R.Hreq,2)} মি.), যা বিধি ১২-এর সীমার সাথে মেলানো হয়।${R.nb?" বেসমেন্টের মাটির নিচের অংশ উচ্চতায় ধরা হয় না।":""} বিধিমালায় বেসমেন্ট বা অর্ধ-বেসমেন্ট মাটির ওপরে কতটুকু থাকতে পারবে তার সীমা দেওয়া নেই; কর্তৃপক্ষের কাছে জেনে নিন।`;
   $("report").innerHTML=buildReport(RT);document.querySelectorAll("[data-rt]").forEach(b=>{b.classList.toggle("on",b.dataset.rt===RT);b.disabled=b.dataset.rt!=="full"&&!R.jv});
 }
 
@@ -806,7 +943,7 @@ function pkHTML(rep){const P=R.PK,cls=rep?"":" class=\"jt\"",fs=rep?12:14,sum=P.
   <div${gp?' style="font-weight:700"':""}>${gp?"✓ ":""}নিচতলা পার্কিং হলে — ${opt(true)}</div>
   <div style="margin-top:4px${gp?"":";font-weight:700"}">${gp?"":"✓ "}নিচতলা ${USES[P.altU][0]} হলে — ${opt(false)}</div>
   ${rep?"":`<div style="margin-top:6px;font-size:13px;color:var(--mute)">${auto?"চিহ্নিত বিকল্প অনুযায়ী অন্তত প্রয়োজনীয় সংখ্যক বেসমেন্ট আর নিচতলার ব্যবহার তলার টেবিলে আপনা-আপনি বসানো হয়েছে। বেশি বেসমেন্ট চাইলে “বেসমেন্ট সংখ্যা” থেকে বেছে নিন।":"আপনা-আপনি বন্ধ: বেসমেন্ট সংখ্যা নিজে বেছে নিন।"}</div>`}</div>`}
-function hiBoxes(){return `<div class="vb"><div class="g"><small>অনুমোদনযোগ্য তলা (বিধি ১২)</small><b>${isFinite(R.h.H)?bn(R.nMax)+" তলা":"সীমাহীন"}</b><small>প্রস্তাবিত ${bn(R.n)} তলা${R.nb?" + "+bn(R.nb)+" বেসমেন্ট":""}</small></div><div><small>মোট নির্মাণ আয়তন</small><b>${f1(R.gfa,0)} ব.ফু.</b><small>প্রতি তলা সর্বোচ্চ ${f1(R.fpMax,0)} ব.ফু.</small></div><div><small>জমি</small><b>${f1(R.A/720,2)} কাঠা</b><small>${f1(R.A,0)} ব.ফু. · ভূমি আচ্ছাদন ${f1(R.fpMax/R.A*100)}%</small></div></div>`}
+function hiBoxes(){return `<div class="vb"><div class="g"><small>অনুমোদনযোগ্য তলা (বিধি ১২)</small><b>${isFinite(R.h.H)?bn(R.nMax)+" তলা":"সীমাহীন"}</b><small>প্রস্তাবিত ${bn(R.n)} তলা${R.nb?" + "+bn(R.nb)+" বেসমেন্ট":""}${$("mz").checked?" + মেজানাইন":""}</small></div><div><small>মোট নির্মাণ আয়তন</small><b>${f1(R.gfa,0)} ব.ফু.</b><small>প্রতি তলা সর্বোচ্চ ${f1(R.fpMax,0)} ব.ফু.</small></div><div><small>জমি</small><b>${f1(R.A/720,2)} কাঠা</b><small>${f1(R.A,0)} ব.ফু. · ভূমি আচ্ছাদন ${f1(R.fpMax/R.A*100)}%</small></div></div>`}
 let RT="full";
 function units(){ // per-floor unit allocation
   return R.fl.filter(x=>x.sa||x.car).map(x=>{const r=S.rows[x.k],res=r.use==="res",roof=r.use==="roof",n=x.car?x.car:roof?0:Math.max(1,r.un||1);
@@ -822,7 +959,7 @@ function reportBen(){
   const loc=[$("addr").value,$("local").value,$("dist").value+" জেলা"].filter(x=>x.trim()).map(esc).join(", ");
   return `<div class="page">${head}
   <table><tr><th style="width:26%">জমির মালিক</th><td>${esc($("owner").value)||"...................................."}</td><th style="width:18%">জমি</th><td class="r">${f1(R.A/720,2)} কাঠা (${f1(R.A,0)} ব.ফু.)</td></tr>
-  <tr><th>অবস্থান</th><td colspan="3">${loc}</td></tr><tr><th>প্রস্তাবিত ভবন</th><td colspan="3">${bn(R.n)} তলা${R.nb?" + "+bn(R.nb)+"টি বেসমেন্ট":""}, মোট নির্মাণ আয়তন ${f1(R.gfa,0)} ব.ফু.; নকশা অনুমোদন: ${esc(R.auth.who)}</td></tr></table>
+  <tr><th>অবস্থান</th><td colspan="3">${loc}</td></tr><tr><th>প্রস্তাবিত ভবন</th><td colspan="3">${bn(R.n)} তলা${R.nb?" + "+bn(R.nb)+"টি বেসমেন্ট":""}${$("mz").checked?" + মেজানাইন":""}, মোট নির্মাণ আয়তন ${f1(R.gfa,0)} ব.ফু.; নকশা অনুমোদন: ${esc(R.auth.who)}</td></tr></table>
   <div class="vb"><div class="g"><small>জমির মালিক পাবেন</small><b>${f1(loA,0)} ব.ফু.</b><small>${loF?bn(loF)+"টি ইউনিট · ":""}বিক্রয়যোগ্য আয়তনের ${f1(R.sellA?loA/R.sellA*100:0)}%${loC?" · "+bn(loC)+"টি পার্কিং":""}</small></div>
   <div><small>সারা ডেভেলপমেন্ট লিমিটেড পাবে</small><b>${f1(dvA,0)} ব.ফু.</b><small>${dvF?bn(dvF)+"টি ইউনিট · ":""}বিক্রয়যোগ্য আয়তনের ${f1(R.sellA?dvA/R.sellA*100:0)}%${dvC?" · "+bn(dvC)+"টি পার্কিং":""}</small></div></div>
   <h3>তলাভিত্তিক বণ্টন</h3>
@@ -844,7 +981,7 @@ function reportOffer(){
   const place=[$("addr").value,$("local").value,$("dist").value+" জেলা"].filter(x=>x.trim()).map(esc).join(", ");
   const alloc=U.filter(u=>u.loA>=0.5||u.loCar).map(u=>u.n+": "+unitTxt(u,"lo")).join("; ");
   const extra=$("olExtra").value.split("\n").map(x=>x.trim()).filter(Boolean).map(esc);
-  const terms=[`<b>প্রস্তাবিত ভবন:</b> ${bn(R.n)} তলা${R.nb?" ও "+bn(R.nb)+"টি বেসমেন্ট":""} বিশিষ্ট ${R.B.n.split(" — ")[0]} ভবন, মোট আনুমানিক নির্মাণ আয়তন ${f1(R.gfa,0)} বর্গফুট। ইমারত নির্মাণ বিধিমালা ১৯৯৬ অনুযায়ী আমাদের প্রাথমিক যাচাইয়ে এই জমিতে ${isFinite(R.h.H)?bn(R.nMax)+" তলা পর্যন্ত":"প্রয়োজনীয় উচ্চতার"} ভবন অনুমোদনযোগ্য। নকশা অনুমোদন দেবে ${esc(R.auth.who)}।`,
+  const terms=[`<b>প্রস্তাবিত ভবন:</b> ${bn(R.n)} তলা${R.nb?" ও "+bn(R.nb)+"টি বেসমেন্ট":""}${$("mz").checked?" + মেজানাইন":""} বিশিষ্ট ${R.B.n.split(" — ")[0]} ভবন, মোট আনুমানিক নির্মাণ আয়তন ${f1(R.gfa,0)} বর্গফুট। ইমারত নির্মাণ বিধিমালা ১৯৯৬ অনুযায়ী আমাদের প্রাথমিক যাচাইয়ে এই জমিতে ${isFinite(R.h.H)?bn(R.nMax)+" তলা পর্যন্ত":"প্রয়োজনীয় উচ্চতার"} ভবন অনুমোদনযোগ্য। নকশা অনুমোদন দেবে ${esc(R.auth.who)}।`,
    `<b>আপনার প্রাপ্য অংশ:</b> মোট বিক্রয়যোগ্য আয়তনের ${f1(R.sellA?loA/R.sellA*100:0)}%, অর্থাৎ প্রায় ${f1(loA,0)} বর্গফুট${loC?" এবং "+bn(loC)+"টি গাড়ি পার্কিং":""}। তলাভিত্তিক প্রস্তাবিত বণ্টন: ${alloc||"সংযুক্ত বেনিফিশিয়ারি শিট দেখুন"}।`,
    ...(J.sign?[`<b>সাইনিং মানি:</b> ${tk(J.sign)} (${J.adjSign?"সমন্বয়যোগ্য":"অফেরতযোগ্য"}), যৌথ উদ্যোগ চুক্তি স্বাক্ষরের সময় প্রদেয়।`]:[]),
    ...(J.rentTot?[`<b>বাসা ভাড়া:</b> নির্মাণকালে আপনার বাসস্থানের জন্য মাসিক ${tk(v("rent"))}, সর্বোচ্চ ${bn(v("rentm"))} মাস।`]:[]),
@@ -887,7 +1024,7 @@ function reportLO(){
   ${foot(1)}</div>`;
   const p2=`<div class="page">${head}
   <h3>৩. ভবনের প্রস্তাব</h3>
-  <table><tr><th>তলা</th><td class="r">${bn(R.n)} তলা${R.nb?" + "+bn(R.nb)+"টি বেসমেন্ট":""}${S.rows.R&&R.fl.some(x=>x.k==="R")?" + ছাদের অংশ":""}</td></tr><tr><th>ভবনের উচ্চতা</th><td class="r">${f1(R.Hreq/FT,0)} ফুট (অনুমোদনযোগ্য সর্বোচ্চ ${isFinite(R.h.H)?f1(R.h.H/FT,0)+" ফুট":"সীমাহীন"})</td></tr><tr><th>মোট নির্মাণ আয়তন</th><td class="r">${f1(R.gfa,0)} বর্গফুট</td></tr><tr><th>পার্কিং</th><td class="r">${bn(R.cars)}টি গাড়ি</td></tr></table>
+  <table><tr><th>তলা</th><td class="r">${bn(R.n)} তলা${R.nb?" + "+bn(R.nb)+"টি বেসমেন্ট":""}${$("mz").checked?" + মেজানাইন":""}${S.rows.R&&R.fl.some(x=>x.k==="R")?" + ছাদের অংশ":""}</td></tr><tr><th>ভবনের উচ্চতা</th><td class="r">${f1(R.Hreq/FT,0)} ফুট (অনুমোদনযোগ্য সর্বোচ্চ ${isFinite(R.h.H)?f1(R.h.H/FT,0)+" ফুট":"সীমাহীন"})</td></tr><tr><th>মোট নির্মাণ আয়তন</th><td class="r">${f1(R.gfa,0)} বর্গফুট</td></tr><tr><th>পার্কিং</th><td class="r">${bn(R.cars)}টি গাড়ি</td></tr></table>
   <h3>৪. ভাগাভাগি: কে কতটুকু পাবেন</h3>
   <div class="vb"><div class="g"><small>জমির মালিক পাবেন</small><b>${f1(loA,0)} ব.ফু.</b><small>বিক্রয়যোগ্য আয়তনের ${f1(tot?loA/tot*100:0)}%${loC?" · "+bn(loC)+"টি পার্কিং":""}</small></div><div><small>ডেভেলপার পাবেন</small><b>${f1(dvA,0)} ব.ফু.</b><small>বিক্রয়যোগ্য আয়তনের ${f1(tot?dvA/tot*100:0)}%${dvC?" · "+bn(dvC)+"টি পার্কিং":""}</small></div></div>
   <table style="margin-top:10px"><tr><th>তলা</th><th>ব্যবহার</th><th class="r">মোট</th><th class="r">জমির মালিক : ডেভেলপার</th><th class="r">জমির মালিক পাবেন</th><th class="r">ডেভেলপার পাবেন</th></tr>
@@ -953,14 +1090,8 @@ function reportHTML(){
   <tr><td>পেছনে</td><td>${R.refs.rs}${R.shallow?"; বিধি ৮(৮) প্রয়োগ":""}${R.rd.B?"; পেছনে রাস্তা, বিধি ৮(৫)":""}</td><td class="r">${f1(R.rear,2)}</td><td class="r">${f1(R.rear/FT)}</td></tr>
   <tr><td>বামে</td><td>${R.refs.rs}${R.rd.L?"; বামে রাস্তা, বিধি ৮(৫)":""}</td><td class="r">${f1(R.sideL,2)}</td><td class="r">${f1(R.sideL/FT)}</td></tr>
   <tr><td>ডানে</td><td>${R.refs.rs}${R.rd.R?"; ডানে রাস্তা, বিধি ৮(৫)":""}</td><td class="r">${f1(R.sideR,2)}</td><td class="r">${f1(R.sideR/FT)}</td></tr>`}</table>
-  <h3>৪. সর্বোচ্চ উচ্চতা (বিধি ১২)</h3>
-  <table><tr><td>২ × (রাস্তার প্রস্থ + সামনের খোলা জায়গা)</td><td class="r">২ × (${f1(R.W,2)} + ${f1(R.front,2)}) = ${f1(R.h.S2,2)} মি.</td></tr>
-  <tr><td>প্রথম শর্তাংশ অনুযায়ী ধাপে উচ্চতা (৭.৬০–১০.৫৯ মি. হলে ৯.৫০ মি., তারপর প্রতি ৩ মি.-এ ৩ মি. বাড়ে)</td><td class="r">${f1(R.h.H1,2)} মি.</td></tr>
-  <tr><td>দ্বিতীয় শর্তাংশ: রাস্তার প্রস্থভিত্তিক সর্বোচ্চ সীমা</td><td class="r">${capTxt}</td></tr>
-  <tr><th>অনুমোদনযোগ্য সর্বোচ্চ উচ্চতা</th><th class="r">${Hs} মি. ≈ ${isFinite(R.h.H)?bn(R.nMax)+" তলা":"সীমাহীন"}</th></tr>
-  <tr><td>প্রস্তাবিত (মাটির ওপরের তলাগুলোর উচ্চতার যোগফল)</td><td class="r">${f1(R.Hreq,2)} মি. · ${bn(R.n)} তলা</td></tr></table>
-  ${foot(1)}</div>`;
-  const fr=R.fl.map(x=>`<tr><td>${x.n}</td><td>${x.use}</td><td class="r">${f1(x.h)}</td><td class="r">${f1(x.a,0)}</td><td class="r">${f1(x.cr,0)}</td><td class="r">${tk(x.c)}</td><td class="r">${x.car?bn(x.car)+" গাড়ি":x.sr?f1(x.sr,0):"-"}</td><td class="r">${x.s?f1(x.slp,0)+"%":"-"}</td><td class="r">${tk(x.s)}</td>${R.jv?`<td class="r">${x.s?f1(x.lo,0)+"%":"-"}</td>`:""}</tr>`).join("");
+  ${foot(1)}</div><div class="page">${head}<h3>৪. কত উচ্চতা পাবেন — বিধি ১২ অনুযায়ী</h3>${htSteps(true)}<h3>ভবনের উচ্চতা: রোড লেভেল থেকে ছাদ পর্যন্ত</h3>${elevBlock(true)}${foot(1)}</div>`;
+  const fr=R.fl.map(x=>`<tr><td>${x.n}</td><td>${x.use}</td><td class="r">${x.k==="M"?"নিচতলার ভেতরে":f1(x.h)}</td><td class="r">${f1(x.a,0)}</td><td class="r">${f1(x.cr,0)}</td><td class="r">${tk(x.c)}</td><td class="r">${x.car?bn(x.car)+" গাড়ি":x.sr?f1(x.sr,0):"-"}</td><td class="r">${x.s?f1(x.slp,0)+"%":"-"}</td><td class="r">${tk(x.s)}</td>${R.jv?`<td class="r">${x.s?f1(x.lo,0)+"%":"-"}</td>`:""}</tr>`).join("");
   const des=R.n<=4&&R.B.r?"স্নাতক স্থপতি বা পুরকৌশলী, ডিপ্লোমা স্থপতি বা পুরকৌশলী, অথবা সার্টিফিকেটপ্রাপ্ত নকশাকার":"স্নাতক স্থপতি";
   const req=[`বিধি ৬: নকশা প্রণয়ন করবেন ${des}।`,
    `বিধি ৫: সাত ফর্দ নকশা, মেট্রিক এককে। লে-আউট ১:২০০; ভবনের নকশা ${R.Am<=250?"১:৫০":"১:১০০"} স্কেলে।${R.n>=7?" ৭+ তলা বলে স্থাপত্য নকশার সাথে কাঠামো নকশাও জমা দিতে হবে (৫(৭))।":""}`,
@@ -995,7 +1126,7 @@ function reportHTML(){
    ["নির্মাণ",[["মাটির ওপরের তলা ও ছাদ নির্মাণ",R.cons-R.consB],...(R.consB?[["বেসমেন্ট নির্মাণ ("+bn(R.nb)+"টি)",R.consB]]:[]),["অপ্রত্যাশিত ("+v("cont")+"%)",R.cont]]],
    ["এককালীন খরচ",[["নকশা অনুমোদন ফি"+(S.feeManual!=null?"":" (তফসিল-২)"),R.feeAmt],...S.one.filter(o=>+o.a).map(o=>[esc(o.n),+o.a])]],
    ["সাইট পরিচালনা ("+bn(R.dur)+" মাস)",S.site.filter(o=>(+o.q)*(+o.a)).map(o=>[esc(o.n)+" ("+f1(+o.q,0)+" × "+tk(+o.a)+")",(+o.q)*(+o.a)*R.dur])],
-   ["অন্যান্য",[["বিপণন ও বিক্রয় ("+v("mkt")+"%)",R.mkt],["অর্থায়ন ("+v("fin")+"%)",R.fin]]]];
+   ["অন্যান্য",[["বিপণন ও বিক্রয় ("+v("mkt")+"%)",R.mkt],[R.LN?"ব্যাংক লোনের সুদ ও চার্জ":"অর্থায়ন ("+v("fin")+"%)",R.fin]]]];
   const gt=groups.map(g=>[g[0],g[1].reduce((s,x)=>s+x[1],0)]);const mx=Math.max(...gt.map(x=>x[1]),1);
   const sens=[-10,0,10].map(sp=>[-10,0,10].map(cp=>R.devRev*(1+sp/100)-R.cost*(1+cp/100)));
   const p3=`<div class="page">${head}
@@ -1017,8 +1148,9 @@ function reportHTML(){
   ${sens.map((r,i)=>`<tr><th>${["−১০%","বর্তমান","+১০%"][i]}</th>${r.map(x=>`<td class="r ${x<0?"no":""}">${cr(x)}</td>`).join("")}</tr>`).join("")}</table>
   <h3>১২. অনুমান</h3><ul><li>পার্কিং: বিধি ১৩ অনুযায়ী প্রতি গাড়ি ${f1(v("pCar"),0)} ব.মি. (চলাচলের জায়গাসহ)।</li><li>রেট ও দাম ব্যবহারকারীর দেওয়া। বাজারদর বদলালে ফলাফলও বদলাবে।</li><li>অনুমোদন ফি তফসিল-২-এর ১৯৯৬ সালের হারে; কর্তৃপক্ষের হালনাগাদ হার আলাদা হতে পারে।</li></ul></div></div>
   ${foot(4)}</div>`;
+  const pL=R.LN?`<div class="page">${head}<h3>১৩. ব্যাংক লোনের হিসাব</h3>${loanHTML(true)}<p style="font-size:12px;margin:8px 0 0">লোনের মোট সুদ ও চার্জ (${tk(R.LN.cost)}) প্রকল্পের খরচে "অর্থায়ন" হিসেবে ধরা হয়েছে। মেয়াদ প্রকল্পের নির্মাণকালের (${bn(R.dur)} মাস) চেয়ে বেশি হলে পুরো মেয়াদের সুদই ধরা হয়েছে।</p>${foot(5)}</div>`:"";
   const jp=R.jv?jvHTML(true).split("<!--PB-->"):[];const fa=R.jv?jp[0].split("<!--FA-->"):[];const p4=R.jv?`<div class="page">${head}${fa[0]}${fa[1]}${foot(5)}</div><div class="page">${head}${floorAlloc(true)}${jp[1]}${foot(6)}</div>`:"";
-  return p1+p2+p3+p4;
+  return p1+p2+p3+pL+p4;
 }
 function floorAlloc(rep){
   const rows=R.fl.filter(x=>x.s>0||x.c>0);const cls=rep?"":" class=\"jt\"";
@@ -1062,7 +1194,7 @@ function jvHTML(rep){
   <p style="font-size:${rep?12:13}px;margin:6px 0 0">এই টেবিলে সব তলায় ও সব ধরনের জায়গায় (ফ্ল্যাট, দোকান, পার্কিং) একই অনুপাত ধরা হয়েছে; সাইনিং মানি ও ভাড়া ভাতা বর্তমান মানে।</p>
   ${rep?"<h3>১৭. তুলনা: জয়েন্ট ভেঞ্চার বনাম জমি কিনে করা</h3>":"<h3 class=\"jh\">তুলনা: জমি কিনে করলে</h3>"}
   <table${cls}><tr><th></th><th class="r">জয়েন্ট ভেঞ্চার</th><th class="r">জমি কিনে</th></tr>
-  <tr><td>ডেভেলপারের মোট খরচ</td><td class="r">${tk(R.cost)}</td><td class="r">${tk(J.baseBuy*(1+v("fin")/100)+R.rev*v("mkt")/100)}</td></tr>
+  <tr><td>ডেভেলপারের মোট খরচ</td><td class="r">${tk(R.cost)}</td><td class="r">${tk(J.baseBuy+J.finBuy+R.rev*v("mkt")/100)}</td></tr>
   <tr><td>ডেভেলপারের আয়</td><td class="r">${tk(R.devRev)}</td><td class="r">${tk(R.rev)}</td></tr>
   <tr><th>নিট মুনাফা</th><th class="r">${tk(R.profit)}</th><th class="r">${tk(J.profitBuy)}</th></tr>
   <tr><td>ROI</td><td class="r">${f1(R.roi)}%</td><td class="r">${f1(J.roiBuy)}%</td></tr></table>`;
@@ -1091,36 +1223,48 @@ async function saveFile(filename,data){
   try{const r=await DL.save({filename,data});msg(r.status==="saved"?"ফাইল সেভ হয়েছে: "+filename:"ফাইল পাঠানো হয়েছে।");return true}
   catch(e){msg(e&&e.code==="declined"?"ডাউনলোড বাতিল করা হয়েছে।":e&&e.code==="rate_limited"?"একটু পরে আবার চেষ্টা করুন।":"ডাউনলোড হয়নি ("+(e&&e.code||"error")+")।");return false}
 }
+async function pageImages(){
+  await loadJS("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+  if(document.fonts){const fam=[$("rFont").value,"Noto Sans Bengali","Anek Bangla","Noto Serif Bengali","Tiro Bangla"];
+    await Promise.all(fam.flatMap(f=>["400","700"].map(w=>document.fonts.load(`${w} 16px "${f}"`,"অআকখ১২৩").catch(()=>{}))));await document.fonts.ready}
+  const host=document.createElement("div");host.style.cssText="position:fixed;left:-10000px;top:0;width:794px";host.innerHTML=buildReport(RT);document.body.appendChild(host);
+  await new Promise(r=>setTimeout(r,150));
+  const out=[],pages=[...host.querySelectorAll(".page")];
+  try{for(let i=0;i<pages.length;i++){
+    msg(`পাতা তৈরি হচ্ছে… ${bn(i+1)}/${bn(pages.length)}`);
+    const c=await html2canvas(pages[i],{scale:2,backgroundColor:"#ffffff"}),per=c.width*297/210;
+    if(c.height<=per*1.1){const w=Math.min(210,210*per/c.height);out.push({url:c.toDataURL("image/jpeg",0.92),x:(210-w)/2,w,h:w*c.height/c.width});continue}
+    for(let y=0;y<c.height-per*0.04;y+=per){const h=Math.min(per,c.height-y),sc=document.createElement("canvas");sc.width=c.width;sc.height=h;
+      sc.getContext("2d").drawImage(c,0,y,c.width,h,0,0,c.width,h);out.push({url:sc.toDataURL("image/jpeg",0.92),x:0,w:210,h:h*210/c.width})}
+  }}finally{host.remove()}
+  return out;
+}
 $("bPdf").addEventListener("click",async()=>{
   const b=$("bPdf");b.disabled=true;msg("PDF তৈরি হচ্ছে…");
-  try{
-    await loadJS("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+  try{const imgs=await pageImages();
     await loadJS("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
-    if(document.fonts)await document.fonts.ready;
-    const host=document.createElement("div");host.style.cssText="position:fixed;left:-10000px;top:0;width:794px";host.innerHTML=buildReport(RT);document.body.appendChild(host);
-    const pdf=new jspdf.jsPDF({unit:"mm",format:"a4"});const pages=[...host.querySelectorAll(".page")];
-    for(let i=0;i<pages.length;i++){
-      msg(`PDF তৈরি হচ্ছে… পৃষ্ঠা ${bn(i+1)}/${bn(pages.length)}`);
-      const c=await html2canvas(pages[i],{scale:2,backgroundColor:"#ffffff"});const per=c.width*297/210;
-      if(c.height<=per*1.1){if(i)pdf.addPage();const w=Math.min(210,210*per/c.height);pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",(210-w)/2,0,w,w*c.height/c.width);continue}
-      for(let y=0,k=0;y<c.height-per*0.04;y+=per,k++){const h=Math.min(per,c.height-y),sc=document.createElement("canvas");sc.width=c.width;sc.height=h;
-        sc.getContext("2d").drawImage(c,0,y,c.width,h,0,0,c.width,h);if(i||k)pdf.addPage();pdf.addImage(sc.toDataURL("image/jpeg",0.92),"JPEG",0,0,210,h*210/c.width)}
-    }
-    host.remove();await saveFile(fileBase()+".pdf",pdf.output("blob"));
+    const pdf=new jspdf.jsPDF({unit:"mm",format:"a4",compress:true});
+    imgs.forEach((g,i)=>{if(i)pdf.addPage();pdf.addImage(g.url,"JPEG",g.x,0,g.w,g.h)});
+    pdf.setProperties({title:fileBase(),author:"সারা ডেভেলপমেন্ট লিমিটেড",creator:"SaRa Development Ltd."});
+    await saveFile(fileBase()+".pdf",pdf.output("blob"));
   }catch(e){msg("PDF তৈরি করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।")}
   b.disabled=false;
 });
 $("bPrint").addEventListener("click",async()=>{
-  if(STANDALONE){window.print();return}
-  const css=[...document.querySelectorAll("style")].map(s=>s.textContent).join("\n");
-  const html=`<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>${esc($("pname").value)} - ফিজিবিলিটি রিপোর্ট</title><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet"><style>${css}
-body{background:#ddd;margin:0}.page{margin:16px auto;box-shadow:0 2px 12px rgba(0,0,0,.2)}
-@page{size:A4;margin:0}:root{--fr:"${$("rFont").value}","Noto Serif Bengali",serif}@media print{body{background:#fff}.page{margin:0;box-shadow:none;break-after:page}}</style></head><body>${buildReport(RT)}<script>window.addEventListener("load",()=>setTimeout(()=>print(),700))<\/script></body></html>`;
-  if(await saveFile(fileBase()+".html",html))msg("HTML ফাইলটি ব্রাউজারে খুললে প্রিন্ট ডায়ালগ আপনা-আপনি আসবে।");
+  const b=$("bPrint");b.disabled=true;msg("প্রিন্টের পাতা তৈরি হচ্ছে…");
+  try{const imgs=await pageImages();
+    const pages=imgs.map(g=>`<div class="pp"><img src="${g.url}" style="margin-left:${g.x}mm;width:${g.w}mm;height:${g.h}mm" alt=""></div>`).join("");
+    if(STANDALONE){let box=$("printImgs");if(!box){box=document.createElement("div");box.id="printImgs";document.body.appendChild(box)}box.innerHTML=pages;
+      document.body.classList.add("printimg");const done=()=>{document.body.classList.remove("printimg");box.innerHTML="";window.removeEventListener("afterprint",done)};
+      window.addEventListener("afterprint",done);await Promise.all([...box.querySelectorAll("img")].map(im=>im.decode?im.decode().catch(()=>{}):0));msg("প্রিন্ট ডায়ালগ খুলছে…");window.print();setTimeout(()=>{if(document.body.classList.contains("printimg")&&!matchMedia("print").matches)done()},60000)}
+    else{const html=`<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>${esc(fileBase())}</title><style>@page{size:A4;margin:0}html,body{margin:0;background:#ddd}.pp{width:210mm;height:297mm;margin:10px auto;background:#fff;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.2)}.pp img{display:block}.bar{position:sticky;top:0;background:#2360a5;color:#fff;padding:10px;text-align:center;font:16px sans-serif}.bar button{font:inherit;padding:6px 16px;margin-left:10px;cursor:pointer}@media print{html,body{background:#fff}.bar{display:none}.pp{margin:0;box-shadow:none;break-after:page;page-break-after:always}}</style></head><body><div class="bar">Print / প্রিন্ট <button onclick="print()">Print</button></div>${pages}<script>window.addEventListener("load",()=>setTimeout(()=>print(),400))<\/script></body></html>`;
+      if(await saveFile(fileBase()+" - print.html",html))msg("ফাইলটি ব্রাউজারে খুললে প্রিন্ট ডায়ালগ আপনা-আপনি আসবে; না এলে উপরের Print বোতাম চাপুন।")}
+  }catch(e){msg("প্রিন্টের পাতা তৈরি করা যায়নি। আবার চেষ্টা করুন।")}
+  b.disabled=false;
 });
 
 $("frm").addEventListener("input",e=>{if(e.target.id==="bsm")S.bsmUser=+e.target.value;if(e.target.closest("#ftb,#stb,#polyBox")||e.target.dataset.l||e.target.id.startsWith("as"))return;calc()});
-$("frm").addEventListener("change",e=>{const id=e.target.id;if(id==="bsm")S.bsmUser=+e.target.value;if(id==="shape"){vb=null;setTimeout(drawPed)}if(e.target.closest("#ftb,#stb,#polyBox")||e.target.dataset.l||id.startsWith("as"))return;
+$("frm").addEventListener("change",e=>{const id=e.target.id;if(id==="bsm")S.bsmUser=+e.target.value;if(id==="bType"&&e.target.value==="semi"&&!v("bAbove"))$("bAbove").value=5;if(id==="shape"){vb=null;setTimeout(drawPed)}if(e.target.closest("#ftb,#stb,#polyBox")||e.target.dataset.l||id.startsWith("as"))return;
   if(id==="btype")Object.entries(S.rows).forEach(([k,r])=>{r.use=defUse(k);r.s=saleRate(r.use)});
   if(id==="fparea")Object.values(S.rows).forEach(r=>r.ta=0);
   calc()});
